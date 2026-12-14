@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'KG Perfect Penmanship';
+  src: url('./KGPerfectPenmanship.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #3a2e28;
+  --cream: #fffaf0;
+  --cream-panel: #fff4dd;
+  --sun: #ffd93d;
+  --coral: #ff5946;
+  --sky: #38bdf8;
+  --leaf: #4ade80;
+  --purple: #7c3aed;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff5e1;
+  color: var(--ink);
+  font-family: 'KG Perfect Penmanship', 'Fredoka', sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.storybook-border {
+  border: 3px solid #3a2e28;
+}
+
+.storybook-shadow {
+  box-shadow: 0 5px 0 #3a2e28;
+}
+
+.storybook-shadow-sm {
+  box-shadow: 0 3px 0 #3a2e28;
+}
+
+.storybook-btn {
+  border: 3px solid #3a2e28;
+  box-shadow: 0 4px 0 #3a2e28;
+  min-height: 48px;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.storybook-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3a2e28;
+}
+
+.storybook-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Subtle breathing chest expansion + gentle wiggle to make characters look "alive" */
+@keyframes characterAlive {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-1.2deg) translateY(0px);
+  }
+  25% {
+    transform: scale(1.024, 0.985) rotate(0.8deg) translateY(1px);
+  }
+  50% {
+    transform: scale(1.032, 0.98) rotate(1.4deg) translateY(1.5px);
+  }
+  75% {
+    transform: scale(1.012, 0.992) rotate(-0.6deg) translateY(0.5px);
+  }
+}
+
+@keyframes characterAliveAlt {
+  0%, 100% {
+    transform: scale(1, 1) rotate(1deg) translateY(0px);
+  }
+  50% {
+    transform: scale(1.028, 0.982) rotate(-1.5deg) translateY(-2px);
+  }
+}
+
+/* Simile Man hero wandering on Page 1 */
+@keyframes heroWander {
+  0%   { transform: translate(0px, 0px) rotate(-2deg); }
+  20%  { transform: translate(42px, -18px) rotate(3deg); }
+  40%  { transform: translate(-28px, -28px) rotate(-3deg); }
+  60%  { transform: translate(36px, 12px) rotate(2.5deg); }
+  80%  { transform: translate(-38px, 8px) rotate(-2deg); }
+  100% { transform: translate(0px, 0px) rotate(-2deg); }
+}
+
+@keyframes floatBalloon {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes flyTomato {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  50% { transform: translate(-8px, 8px) rotate(10deg) scale(1.04); }
+}
+
+.animate-alive {
+  transform-origin: center bottom;
+  animation: characterAlive 3.2s ease-in-out infinite;
+}
+
+.animate-alive-alt {
+  transform-origin: center bottom;
+  animation: characterAliveAlt 2.8s ease-in-out infinite;
+}
+
+.animate-hero-wander {
+  animation: heroWander 8.5s ease-in-out infinite;
+}
+
+.animate-balloon {
+  animation: floatBalloon 3.4s ease-in-out infinite;
+}
+
+.animate-tomato {
+  animation: flyTomato 1.8s ease-in-out infinite;
+}
